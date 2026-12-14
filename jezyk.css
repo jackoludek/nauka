@@ -118,6 +118,7 @@
   --wz-rama-blad: #d70015;
   --wz-rama-uwaga: #d46b00;
   --wz-rama-dobrze: #248a3d;
+  --wz-antyrama: #ffffff;
   --wz-akcent: #0071e3;
   --wz-na-akcencie: #ffffff;
   --wz-fokus: #0071e3;
@@ -169,6 +170,7 @@
     --wz-rama-blad: #ff453a;
     --wz-rama-uwaga: #ff9f0a;
     --wz-rama-dobrze: #30d158;
+    --wz-antyrama: #2c2c2e;
     --wz-akcent: #409cff;
     --wz-na-akcencie: #000000;
     --wz-fokus: #409cff;
@@ -220,6 +222,7 @@
   --wz-rama-blad: #ff453a;
   --wz-rama-uwaga: #ff9f0a;
   --wz-rama-dobrze: #30d158;
+  --wz-antyrama: #2c2c2e;
   --wz-akcent: #409cff;
   --wz-na-akcencie: #000000;
   --wz-fokus: #409cff;
@@ -504,9 +507,11 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 /* Rama z antyramą (D-207): duży blok ma od zewnątrz włosek 1 px i miękki cień, wyraźny pas 12 px w barwie karty (antyrama), ramę 2 px
    i treść 16 px za ramą, a rogi 24 px (rama koncentryczna, 11 px). Rysują ją dwa cienie wewnętrzne, więc rogi są gładkie w każdej skali, a układ się nie przesuwa. Rama jest szara;
    barwę dostaje tylko blok, który coś mówi (data-rama="blad", "uwaga" albo "dobrze"), a blok, w którym piszesz, ma ramę w akcencie.
-   Blok w bloku zostaje przy włosku (z barwą stanu na włosku). Własne tło bloku dajesz przez --k-tlo, żeby antyrama miała tę samą barwę. */
+   Blok w bloku zostaje przy włosku (z barwą stanu na włosku). Pas w jasnym jest biały jak karta, a w ciemnym jaśniejszy od czarnej karty (--wz-antyrama), bo czarny pas
+   na czarnym tle nie oddzielał bloku. Własne tło bloku dajesz przez --k-tlo, a własny pas przez --k-antyrama. */
 :where(.wz-karta, .wz-arkusz, .wz-alert) {
   --k-tlo: var(--wz-karta);
+  --k-antyrama: var(--wz-antyrama);
   --k-rama: var(--wz-rama-zwykla);
   --k-brzeg: calc(var(--wz-blok-antyrama) + var(--wz-blok-rama));
   --k-promien: var(--wz-blok-promien);
@@ -515,7 +520,7 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="blad"] { --k-rama: var(--wz-rama-blad); }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="uwaga"] { --k-rama: var(--wz-rama-uwaga); }
 :where(.wz-karta, .wz-arkusz, .wz-alert)[data-rama="dobrze"] { --k-rama: var(--wz-rama-dobrze); }
-.wz-karta, .wz-arkusz, .wz-alert { box-shadow: inset 0 0 0 var(--wz-blok-antyrama) var(--k-tlo), inset 0 0 0 var(--k-brzeg) var(--k-rama), var(--wz-szklo-cien); }
+.wz-karta, .wz-arkusz, .wz-alert { box-shadow: inset 0 0 0 var(--wz-blok-antyrama) var(--k-antyrama), inset 0 0 0 var(--k-brzeg) var(--k-rama), var(--wz-szklo-cien); }
 :is(.wz-karta, .wz-arkusz, .wz-alert) .wz-karta { --k-brzeg: 0px; --k-promien: var(--wz-promien-karta); box-shadow: none; }
 :is(.wz-karta, .wz-arkusz, .wz-alert) .wz-karta[data-rama] { border-color: var(--k-rama); }
 /* Menu prawego kliku: tekst 15 px, wiersze 36 px, znak 18 px, kreski między grupami (D-081). Szkło tylko tu, bo menu pływa
