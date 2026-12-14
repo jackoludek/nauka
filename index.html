@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nauka</title>
+<link rel="icon" type="image/png" sizes="32x32" href="ikona-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="ikona-16.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="jezyk.css">
+<script src="jezyk.js" defer></script>
+<style>html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--wz-tlo); color: var(--wz-tekst); font-family: var(--wz-kroj-ui); font-size: 17px; line-height: 24px; }
+[hidden] { display: none !important; }
+main.wz-siatka { min-height: 100vh; min-height: 100dvh; padding-bottom: 40px; }
+.tresc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; padding: 16px 0 0; min-width: 0; }
+.tresc > *, .sekcja > * { margin: 0; }
+.sekcja { display: grid; gap: 8px; }
+.etykieta { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--wz-tekst-drugi); }
+.gora { display: flex; justify-content: flex-end; }
+@media (min-width: 600px) { main.wz-siatka > * { grid-column: 3 / 11; } }
+@media (min-width: 1000px) { main.wz-siatka > * { grid-column: 4 / 10; } }
+.lista-k { display: grid; gap: 8px; }
+a.wz-przycisk { text-decoration: none; }
+/* Link w dwóch liniach: nazwa na górze, kiedy i co pod spodem. Obie linie przycięte do wersalików, więc odstęp u góry i u dołu jest równy. */
+.lista-k > a.wz-wiersz { flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; padding-top: 16px; padding-bottom: 16px; white-space: normal; }
+.lista-k > a.wz-wiersz > .drugi { font-weight: 400; font-size: 15px; line-height: 20px; white-space: normal; text-box: trim-both cap alphabetic; }
+.lista-k > [data-id] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.lista-k > .przeciagany { position: relative; z-index: 2; transition: none; cursor: grabbing; box-shadow: 0 8px 24px rgba(0, 0, 0, .18), var(--wz-szklo-brzeg); }
+.drugi { color: var(--wz-tekst-drugi); }
+.wz-sciaga ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.wz-sciaga li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; align-items: center; }
+.wz-sciaga .kl { white-space: nowrap; font-weight: 600; }
+.wz-sciaga .kl kbd { display: inline-block; min-width: 24px; padding: 0 6px; border: 1px solid var(--wz-obwodka); border-radius: 6px; background: var(--wz-tlo-drugie); font: 600 13px/22px var(--wz-kroj-ui); text-align: center; }</style>
+</head>
+<body>
+<main class="wz-siatka" id="ekran"><div class="tresc">
+<div class="gora"><button class="wz-przycisk wz-kolko" type="button" data-otworz="sciaga" aria-label="Jak to działa" data-dymek="Pokaż, jak to działa"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7v5"/><circle cx="8" cy="4" r=".6" fill="currentColor" stroke="none"/></svg></button></div>
+<section class="sekcja"><h2 class="etykieta">Maja</h2><div class="lista-k" data-dzial="Maja"><a class="wz-przycisk wz-wiersz" data-id="historia" href="https://jackoludek.github.io/historia-mai/"><span class="t">Historia · Starożytny Rzym</span><span class="drugi">klasówka w piątek 18.12 · testy z punktami</span></a><a class="wz-przycisk wz-wiersz" data-id="matma" href="https://jackoludek.github.io/matma-krok-po-kroku/klasowki3.html"><span class="t">Matematyka · dział III</span><span class="drugi">klasówka we wtorek 15.12 · klasówki z punktami</span></a></div></section>
+<section class="sekcja"><h2 class="etykieta">Alicja</h2><div class="lista-k" data-dzial="Alicja"><a class="wz-przycisk wz-wiersz" data-id="dziady" href="alicja/dziady.html"><span class="t">Polski · Dziady cz. III</span><span class="drugi">nauka na iPada</span></a></div></section>
+</div></main>
+<div class="wz-arkusz wz-plywa" id="sciaga" role="dialog" aria-label="Jak to działa" data-ruchomy data-zamykany hidden>
+  <div class="gora"><span></span><button class="wz-przycisk wz-kolko" type="button" data-zamknij aria-label="Zamknij" data-dymek="Zamknij (Esc)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+  <div class="srodek"><div class="wz-sciaga"><div class="wz-karta"><h3>Skróty</h3><ul>
+    <li><span class="kl">przytrzymaj</span><span>przestawia link w grupie</span></li>
+    <li><span class="kl"><kbd>Alt</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span><span>przestawia link z klawiatury</span></li>
+    <li><span class="kl"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span>cofa przestawienie</span></li>
+    <li><span class="kl"><kbd>Ctrl</kbd> <kbd>Y</kbd></span><span>ponawia</span></li>
+  </ul></div></div></div>
+</div>
+<script>
+'use strict';
+// Kolejność linków w grupie: przytrzymaj i przeciągnij (mysz od razu, palec po 0,5 s), Alt i strzałka, Ctrl+Z cofa.
+const KLUCZ = 'nauka-kolejnosc', ekran = document.getElementById('ekran'), sciaga = document.getElementById('sciaga');
+let s; try { s = JSON.parse(localStorage.getItem(KLUCZ) || 'null') || {}; } catch (e) { s = {}; }
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(s)); } catch (e) { } };
+const listy = () => [...ekran.querySelectorAll('.lista-k')];
+const stan = () => Object.fromEntries(listy().map(k => [k.dataset.dzial, [...k.children].map(e => e.dataset.id)]));
+function ustaw(st) { for (const k of listy()) { const kol = st[k.dataset.dzial]; if (!Array.isArray(kol)) continue; for (const id of kol) { const e = k.querySelector('[data-id="' + id + '"]'); if (e) k.appendChild(e); } } }
+ustaw(s);
+const hist = [], pon = [];
+function zmiana() { const teraz = stan(); if (JSON.stringify(teraz) === JSON.stringify(s)) return; hist.push(JSON.stringify(s)); if (hist.length > 100) hist.shift(); pon.length = 0; s = teraz; zapisz(); }
+function wroc0(z, do0) { do0.push(JSON.stringify(s)); s = JSON.parse(z.pop()); plynnieWszystko(() => ustaw(s)); zapisz(); }
+function plynnie(k, fn, pomin) { const el = [...k.children], przed = new Map(el.map(e => [e, e.offsetTop])); fn(); for (const e of el) { if (e === pomin) continue; const dy = przed.get(e) - e.offsetTop; if (dy) e.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' }); } }
+function plynnieWszystko(fn) { const k = listy(); let i = 0; const krok = () => { if (i < k.length) plynnie(k[i++], i === k.length ? fn : krok); }; if (k.length) krok(); else fn(); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !sciaga.hidden) { sciaga.hidden = true; e.preventDefault(); return; }
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'z' && !e.shiftKey && hist.length) { e.preventDefault(); wroc0(hist, pon); }
+  else if ((k === 'y' || (k === 'z' && e.shiftKey)) && pon.length) { e.preventDefault(); wroc0(pon, hist); }
+});
+sciaga.addEventListener('wz-zamknij', () => { sciaga.hidden = true; });
+const P = { el: null, ruszyl: false, czekaj: null, palec: false };
+function zacznij() { P.ruszyl = true; P.o0 = P.el.offsetTop; P.el.classList.add('przeciagany'); }
+function ciagnij(y) {
+  const k = P.el.parentElement, gora = k.getBoundingClientRect().top - k.offsetTop, inne = [...k.children].filter(e => e !== P.el);
+  const cel = inne[inne.filter(e => gora + e.offsetTop + e.offsetHeight / 2 < y).length] || null;
+  if (P.el.nextElementSibling !== cel || (cel === null && k.lastElementChild !== P.el)) plynnie(k, () => k.insertBefore(P.el, cel), P.el);
+  P.el.style.transform = 'translateY(' + (y - P.y0 - (P.el.offsetTop - P.o0)) + 'px)';
+}
+function pusc() {
+  clearTimeout(P.czekaj); const el = P.el; P.el = null;
+  if (!el || !P.ruszyl) { P.ruszyl = false; return; }
+  P.ruszyl = false; const zost = el.style.transform; el.style.transform = ''; el.classList.remove('przeciagany');
+  if (zost) el.animate([{ transform: zost }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+  zmiana();
+  const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, { capture: true }), 60);
+}
+ekran.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.lista-k > [data-id]'); if (!el || e.button > 0) return;
+  Object.assign(P, { el, x0: e.clientX, y0: e.clientY, ruszyl: false, palec: e.pointerType !== 'mouse' });
+  clearTimeout(P.czekaj); P.czekaj = setTimeout(() => { if (P.el && !P.ruszyl) zacznij(); }, 500);
+});
+ekran.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.lista-k')) e.preventDefault(); });
+ekran.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.lista-k')) e.preventDefault(); });
+addEventListener('pointermove', e => {
+  if (!P.el) return;
+  if (!P.ruszyl) { const odl = Math.hypot(e.clientX - P.x0, e.clientY - P.y0); if (P.palec) { if (odl > 10) { clearTimeout(P.czekaj); P.el = null; } return; } if (odl < 8) return; clearTimeout(P.czekaj); zacznij(); }
+  ciagnij(e.clientY);
+});
+addEventListener('touchmove', e => { if (P.el && P.ruszyl) { e.preventDefault(); const t = e.touches[0]; if (t) ciagnij(t.clientY); } }, { passive: false });
+addEventListener('pointerup', pusc); addEventListener('pointercancel', pusc);
+ekran.addEventListener('keydown', e => {
+  if (!e.altKey || !(e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+  const el = e.target.closest && e.target.closest('.lista-k > [data-id]'); if (!el) return;
+  e.preventDefault();
+  const k = el.parentElement, l = [...k.children], i = l.indexOf(el), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+  if (j < 0 || j >= l.length) return;
+  plynnie(k, () => k.insertBefore(el, j < i ? l[j] : l[j].nextSibling)); el.focus(); zmiana();
+});
+</script>
+</body>
+</html>
