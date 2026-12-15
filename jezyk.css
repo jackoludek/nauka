@@ -497,10 +497,11 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
    to, co widać (D-058), i bez „Gotowe” (D-087): zamyka X w kółku i Escape. Gdy treść się nie mieści, przewija się środek.
    Przyciski na dole po prawej, główny na końcu (D-012). Przesuwa chwyt w wolnym miejscu, skaluje uchwyt w rogu (D-073). */
 .wz-arkusz { box-sizing: border-box; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(560px, 100vw - 48px, 100%); max-height: calc(100vh - 48px); padding: var(--k-brzeg); border: 1px solid var(--wz-obwodka); border-radius: var(--k-promien); background: var(--k-tlo); color: var(--wz-tekst); }
-/* Części arkusza stoją za ramą (padding arkusza to antyrama i rama), więc przewijany środek nie wjeżdża na ramę: X 8 px od ramy, treść i przyciski 16 px. */
+/* Części arkusza stoją za ramą (padding arkusza to antyrama i rama), więc przewijany środek nie wjeżdża na ramę: X 8 px od ramy, treść i przyciski 16 px.
+   Przewijany środek ma 8 px na dole, a dolny rząd 8 px u góry: włosek i cień ostatniego wiersza (stoją poza nim) nie są ucięte, a odstęp zostaje 16 px. */
 .wz-arkusz > .gora { display: flex; justify-content: flex-end; padding: var(--wz-odstep-skala-8) var(--wz-odstep-skala-8) 0; }
-.wz-arkusz > .srodek { display: grid; gap: var(--wz-odstep-skala-16); align-content: start; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--wz-blok-wnetrze); }
-.wz-arkusz > .dol { display: flex; justify-content: flex-end; gap: var(--wz-odstep-miedzy-pigulkami); padding: var(--wz-blok-wnetrze); }
+.wz-arkusz > .srodek { display: grid; gap: var(--wz-odstep-skala-16); align-content: start; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--wz-blok-wnetrze) var(--wz-odstep-skala-8); }
+.wz-arkusz > .dol { display: flex; justify-content: flex-end; gap: var(--wz-odstep-miedzy-pigulkami); padding: var(--wz-odstep-skala-8) var(--wz-blok-wnetrze) var(--wz-blok-wnetrze); }
 /* Uchwyt w prawym dolnym rogu: dwie ukośne kreski jak w macOS, skaluje od 75 do 160% (D-073, robi program). */
 .wz-uchwyt { position: absolute; right: calc(var(--k-brzeg, 2px) + 4px); bottom: calc(var(--k-brzeg, 2px) + 4px); width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 0 50%, var(--wz-tekst-drugi) 50% 58%, transparent 58% 72%, var(--wz-tekst-drugi) 72% 80%, transparent 80%); }
 
